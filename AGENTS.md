@@ -208,6 +208,12 @@ The project includes a deployment script (`deploy.sh`) and service script (`tool
 - Static files served efficiently
 - Canvas performance optimized for various devices
 
+## Housekeeping
+
+- **Build output:** `npm run build` writes `dist/`, and `./deploy.sh prod` adds gzipped `dist/**/*.gz` copies. `deploy.sh` keeps the previous build in `dist.backup/` only while a deploy runs, as its rollback. Keep only the current `dist/`. After a successful deploy, delete any leftover `dist.backup/`, other `dist` copies, `coverage/`, `.tmp/`, and `temp/`.
+- **Logs & screenshots:** Truncate or delete stale `logs/output.log` and `logs/error.log` once read. Delete Playwright screenshots (`before-change.png`, `after-change.png`, `debug-state.png`, `bug-*.png`) after the fix is verified. Keep only the tracked `main-page.png` and `pacman-game.png`, and refresh them when the UI changes.
+- **Docs:** Remove finished or superseded items from `IMPLEMENTATION_TRACKER.md`, `NEON_JUMP_FIXES_TRACKER.md`, and `docs/` instead of appending. When games, commands, ports, or deploy steps change, update `README.md`, `AGENTS.md`, `CLAUDE.md`, `docs/README.md`, and `CHANGELOG.md` in the same change.
+
 ## Integration Notes for AI Agents
 
 When working on this project:
