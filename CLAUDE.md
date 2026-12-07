@@ -329,6 +329,12 @@ mcp__playwright-headless__browser_console_messages()
 
 Remember: Visual testing with Playwright is essential for games since many issues are visual in nature and won't show up in unit tests.
 
+## Housekeeping
+
+- **Build output:** `npm run build` writes `dist/`, and `./deploy.sh prod` adds gzipped `dist/**/*.gz` copies. `deploy.sh` keeps the previous build in `dist.backup/` only while a deploy runs, as its rollback. Keep only the current `dist/`. After a successful deploy, delete any leftover `dist.backup/`, other `dist` copies, `coverage/`, `.tmp/`, and `temp/`.
+- **Logs & screenshots:** Truncate or delete stale `logs/output.log` and `logs/error.log` once read. Delete Playwright screenshots (`before-change.png`, `after-change.png`, `debug-state.png`, `bug-*.png`) after the fix is verified. Keep only the tracked `main-page.png` and `pacman-game.png`, and refresh them when the UI changes.
+- **Docs:** Remove finished or superseded items from `IMPLEMENTATION_TRACKER.md`, `NEON_JUMP_FIXES_TRACKER.md`, and `docs/` instead of appending. When games, commands, ports, or deploy steps change, update `README.md`, `AGENTS.md`, `CLAUDE.md`, `docs/README.md`, and `CHANGELOG.md` in the same change.
+
 ## Git Workflow and Version Control
 
 ### Committing Changes
@@ -449,7 +455,7 @@ git merge feature/multiplayer-mode
 - [ ] All tests pass (manual testing with Playwright)
 - [ ] No console errors
 - [ ] Code is properly formatted
-- [ ] Documentation is updated if needed
+- [ ] Housekeeping done (see Housekeeping above)
 - [ ] Changes are committed with descriptive message
 - [ ] Changes are pushed to GitHub
 - [ ] Verify push succeeded: `git log origin/main`
